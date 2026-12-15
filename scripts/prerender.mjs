@@ -52,7 +52,11 @@ write(
 );
 
 // sitemap.xml con hreflang
-const byKey = Object.groupBy(urls, (u) => u.key);
+// Object.groupBy requiere Node 21; GitHub Actions usa Node 20.
+const byKey = urls.reduce((groups, url) => {
+  (groups[url.key] ??= []).push(url);
+  return groups;
+}, {});
 const entries = urls
   .map(({ key, path }) => {
     const alts = byKey[key]
