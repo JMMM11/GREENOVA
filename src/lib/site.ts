@@ -1,5 +1,6 @@
 /** Datos de la empresa visibles en el sitio. Solo datos reales confirmados por GREENOVA. */
 export const SITE_URL = (import.meta.env.SITE_URL ?? "https://greenova.vercel.app").replace(/\/$/, "");
+export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 export const COMPANY = {
   name: "GREENOVA",

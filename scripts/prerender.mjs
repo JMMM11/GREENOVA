@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const DIST = "dist";
+const BASE_PATH = (process.env.BASE_PATH ?? "/").replace(/\/$/, "");
 const SITE_URL = (process.env.SITE_URL ?? "https://greenova.vercel.app").replace(/\/$/, "");
 const template = readFileSync(join(DIST, "index.html"), "utf8");
 const ssr = await import(pathToFileURL("dist-ssr/entry-server.js").href);
@@ -27,7 +28,8 @@ for (const lang of LANGS) {
   for (const key of PAGES) {
     const path = pathFor(key, lang);
     const html = await render(path);
-    write(join(DIST, `${path.slice(1)}.html`), page(html, buildHead(lang, key), lang));
+    // Las carpetas con index.html funcionan en Vercel y también cuando GitHub Pages recibe /es.
+    write(join(DIST, path.slice(1), "index.html"), page(html, buildHead(lang, key), lang));
     urls.push({ key, path });
     console.log("prerender", path);
   }
@@ -44,9 +46,9 @@ write(
 <link rel="canonical" href="${SITE_URL}/es">
 <link rel="alternate" hreflang="es" href="${SITE_URL}/es"><link rel="alternate" hreflang="en" href="${SITE_URL}/en">
 <link rel="alternate" hreflang="x-default" href="${SITE_URL}/es">
-<meta http-equiv="refresh" content="0; url=/es">
-<script>location.replace(/^en\\b/i.test(navigator.language||"")?"/en":"/es")</script>
-</head><body><a href="/es">GREENOVA en español</a> · <a href="/en">GREENOVA in English</a></body></html>`,
+<meta http-equiv="refresh" content="0; url=${BASE_PATH}/es">
+<script>location.replace(${JSON.stringify(BASE_PATH)}+( /^en\\b/i.test(navigator.language||"")?"/en":"/es"))</script>
+</head><body><a href="${BASE_PATH}/es">GREENOVA en español</a> · <a href="${BASE_PATH}/en">GREENOVA in English</a></body></html>`,
 );
 
 // sitemap.xml con hreflang

@@ -1,4 +1,5 @@
 import images from "../../data/images.json";
+import { BASE_PATH } from "../../lib/site";
 
 export type ImageName = keyof typeof images;
 
@@ -18,11 +19,11 @@ const RADIUS = { md: "rounded-[var(--radius-media)]", sm: "rounded-[var(--radius
 export function Img({ name, alt, sizes = "100vw", className = "", priority = false, radius = "md" }: Props) {
   const meta = images[name as ImageName];
   if (!meta) throw new Error(`Imagen desconocida: ${name}`);
-  const srcSet = meta.widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", ");
+  const srcSet = meta.widths.map((w) => `${BASE_PATH}/images/${name}-${w}.webp ${w}w`).join(", ");
   const largest = meta.widths[meta.widths.length - 1];
   return (
     <img
-      src={`/images/${name}-${largest}.webp`}
+      src={`${BASE_PATH}/images/${name}-${largest}.webp`}
       srcSet={srcSet}
       sizes={sizes}
       width={meta.w}

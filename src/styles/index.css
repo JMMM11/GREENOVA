@@ -4,14 +4,14 @@
    Titulares: Manrope (elegida por GREENOVA). Texto e interfaz: Geist. */
 @font-face {
   font-family: "Manrope";
-  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Geist";
-  src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2-variations");
+  src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2-variations");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

@@ -4,6 +4,7 @@ import { m } from "motion/react";
 import { useI18n } from "../../i18n/I18nProvider";
 import { pathFor } from "../../i18n/routes";
 import { StaggeredFade } from "../../components/motion/StaggeredFade";
+import { BASE_PATH } from "../../lib/site";
 
 type Nav = Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
 
@@ -15,7 +16,7 @@ function useHeroVideo() {
     const conn = (navigator as Nav).connection;
     const slow = conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? "");
     if (reduce || slow) return;
-    setSrc(matchMedia("(min-width: 768px)").matches ? "/video/hero-1600.mp4" : "/video/hero-540.mp4");
+    setSrc(matchMedia("(min-width: 768px)").matches ? `${BASE_PATH}/video/hero-1600.mp4` : `${BASE_PATH}/video/hero-540.mp4`);
   }, []);
   return src;
 }
@@ -28,9 +29,9 @@ export function Hero() {
   return (
     <section className="on-dark relative isolate flex min-h-[100dvh] flex-col overflow-hidden bg-night text-ivory">
       <picture>
-        <source media="(min-width: 768px)" srcSet="/video/hero-poster-1600.webp" width={1600} height={900} />
+        <source media="(min-width: 768px)" srcSet={`${BASE_PATH}/video/hero-poster-1600.webp`} width={1600} height={900} />
         <img
-          src="/video/hero-poster-540.webp"
+          src={`${BASE_PATH}/video/hero-poster-540.webp`}
           width={540}
           height={960}
           alt={d.hero.posterAlt}
@@ -42,7 +43,7 @@ export function Hero() {
         <m.video
           key={video}
           src={video}
-          poster={video.includes("540") ? "/video/hero-poster-540.webp" : "/video/hero-poster-1600.webp"}
+          poster={video.includes("540") ? `${BASE_PATH}/video/hero-poster-540.webp` : `${BASE_PATH}/video/hero-poster-1600.webp`}
           autoPlay
           muted
           loop
